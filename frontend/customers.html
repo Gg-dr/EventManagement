@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/styles.css">
+    <title>Event Management - Customers</title>
+</head>
+<body>
+    <header>
+        <h1>Registered Customers</h1>
+    </header>
+    <main>
+        <section id="customers">
+            <h2>Customer Details</h2>
+            <div id="customer-list"></div>
+        </section>
+    </main>
+    <script>
+        fetch('http://localhost/backend/api/get_customer_details.php')
+            .then(response => response.json())
+            .then(customers => {
+                const customerList = document.getElementById('customer-list');
+                customers.forEach(customer => {
+                    const customerCard = document.createElement('div');
+                    customerCard.classList.add('card');
+                    customerCard.innerHTML = `
+                        <h3>${customer.Name}</h3>
+                        <p>Email: ${customer.Email}</p>
+                        <p>Phone: ${customer.Phone}</p>
+                    `;
+                    customerList.appendChild(customerCard);
+                });
+            });
+    </script>
+</body>
+</html>

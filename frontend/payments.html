@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/styles.css">
+    <title>Event Management - Payments</title>
+</head>
+<body>
+    <header>
+        <h1>Payment Records</h1>
+    </header>
+    <main>
+        <section id="payments">
+            <h2>Payment Details</h2>
+            <div id="payment-list"></div>
+        </section>
+    </main>
+    <script>
+        fetch('http://localhost/backend/api/get_payment_details.php')
+            .then(response => response.json())
+            .then(payments => {
+                const paymentList = document.getElementById('payment-list');
+                payments.forEach(payment => {
+                    const paymentCard = document.createElement('div');
+                    paymentCard.classList.add('card');
+                    paymentCard.innerHTML = `
+                        <h3>Payment ID: ${payment.Payment_ID}</h3>
+                        <p>Customer: ${payment.CustomerName}</p>
+                        <p>Event: ${payment.EventName}</p>
+                        <p>Amount: $${payment.Amount}</p>
+                        <p>Status: ${payment.Status}</p>
+                    `;
+                    paymentList.appendChild(paymentCard);
+                });
+            });
+    </script>
+</body>
+</html>
